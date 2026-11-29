@@ -29,6 +29,7 @@ import { computeSessionLabel } from "@/lib/utils/session";
 import { QuantityInput } from "../cashier/quantity-input";
 import { allowsDecimalQty } from "@/lib/uom";
 import { resolveFamilyImageUrl } from "@/lib/products/variants";
+import { tileNameClass } from "@/lib/products/tile-name-class";
 import { getActorStamp, createKitchenTickets } from "../cashier/firestore";
 import { writeActivityLog } from "../cashier/activity-log";
 import { ModifierPicker, type PickerResult } from "../cashier/modifier-picker";
@@ -64,13 +65,13 @@ function AddonItem({ addon, onSelect }: { addon: EnrichedStoreAddon; onSelect: (
   return (
     <button
       onClick={() => onSelect(addon)}
-      className="flex flex-col items-center justify-center p-2 border rounded-md hover:bg-muted/50 transition-colors text-center h-32 focus:outline-none focus:ring-2 focus:ring-ring"
+      className="flex flex-col items-center justify-center p-2 border rounded-md hover:bg-muted/50 transition-colors text-center min-h-[8rem] focus:outline-none focus:ring-2 focus:ring-ring"
     >
       <div className="w-16 h-16 bg-muted rounded-md mb-1 relative overflow-hidden">
         {addon.imageUrl && <Image src={addon.imageUrl} alt={addon.displayName} fill style={{ objectFit: "cover" }} />}
       </div>
-      <span className="text-xs font-medium leading-tight line-clamp-2">{addon.displayName}</span>
-      <span className="text-xs text-muted-foreground mt-auto">₱{(addon.sellingPrice || 0).toFixed(2)}</span>
+      <span className={tileNameClass(addon.displayName)}>{addon.displayName}</span>
+      <span className="text-xs text-muted-foreground mt-auto pt-1">₱{(addon.sellingPrice || 0).toFixed(2)}</span>
     </button>
   );
 }
@@ -80,7 +81,7 @@ function GroupTile({ group, onSelect }: { group: AddonGroup; onSelect: (group: A
   return (
     <button
       onClick={() => onSelect(group)}
-      className="flex flex-col items-center justify-center p-2 border rounded-md hover:bg-muted/50 transition-colors text-center h-32 focus:outline-none focus:ring-2 focus:ring-ring"
+      className="flex flex-col items-center justify-center p-2 border rounded-md hover:bg-muted/50 transition-colors text-center min-h-[8rem] focus:outline-none focus:ring-2 focus:ring-ring"
     >
       <div className="w-16 h-16 bg-muted rounded-md mb-1 relative overflow-hidden flex items-center justify-center">
         {familyImage ? (
@@ -89,8 +90,8 @@ function GroupTile({ group, onSelect }: { group: AddonGroup; onSelect: (group: A
           <Layers className="h-8 w-8 text-muted-foreground" />
         )}
       </div>
-      <span className="text-xs font-medium leading-tight line-clamp-2">{group.title}</span>
-      <span className="text-xs text-primary mt-auto">Choose variant</span>
+      <span className={tileNameClass(group.title)}>{group.title}</span>
+      <span className="text-xs text-primary mt-auto pt-1">Choose variant</span>
     </button>
   );
 }

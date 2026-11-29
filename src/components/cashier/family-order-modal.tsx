@@ -17,6 +17,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { resolveFamilyImageUrl } from "@/lib/products/variants";
+import { tileNameClass } from "@/lib/products/tile-name-class";
 import type { InventoryItem, OptionGroup, OptionGroupValue, SelectedModifier } from "@/lib/types";
 
 type EnrichedStoreAddon = InventoryItem & {
@@ -260,7 +261,7 @@ function FamilyOrderContent({
                 type="button"
                 onClick={() => setSelectedVariant(variant)}
                 className={cn(
-                  "relative flex flex-col items-center justify-center p-2 border rounded-md text-center h-32 transition-colors focus:outline-none focus:ring-2 focus:ring-ring",
+                  "relative flex flex-col items-center justify-center p-2 border rounded-md text-center min-h-[8rem] transition-colors focus:outline-none focus:ring-2 focus:ring-ring",
                   isSelected ? "border-primary ring-2 ring-primary bg-primary/5" : "hover:bg-muted/50"
                 )}
               >
@@ -274,8 +275,8 @@ function FamilyOrderContent({
                     <Image src={(variant.imageUrl ?? familyImage) as string} alt={variant.displayName} fill style={{ objectFit: "cover" }} />
                   )}
                 </div>
-                <span className="text-xs font-medium leading-tight line-clamp-2">{variant.displayName}</span>
-                <span className="text-xs text-muted-foreground mt-auto">₱{Number(variant.sellingPrice || 0).toFixed(2)}</span>
+                <span className={tileNameClass(variant.displayName)}>{variant.displayName}</span>
+                <span className="text-xs text-muted-foreground mt-auto pt-1">₱{Number(variant.sellingPrice || 0).toFixed(2)}</span>
               </button>
             );
           })}
