@@ -852,6 +852,8 @@ service cloud.firestore {
         && collection != 'legacyLoyaltyCustomers'
         && collection != 'loyaltyRedemptions'
         && collection != 'pinRegistry'
+        && collection != 'wifiRouters'
+        && collection != 'wifiGrants'
         && collection != 'staff';
       allow create, update, delete: if false;
     }
@@ -873,6 +875,8 @@ service cloud.firestore {
         && collection != 'legacyLoyaltyCustomers'
         && collection != 'loyaltyRedemptions'
         && collection != 'pinRegistry'
+        && collection != 'wifiRouters'
+        && collection != 'wifiGrants'
         && collection != 'staff';
       allow create, update, delete: if false;
     }
