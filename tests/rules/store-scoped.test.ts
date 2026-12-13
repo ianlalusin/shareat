@@ -349,6 +349,25 @@ describe("paymongoIntentIndex is server-only, closed to every client via both ca
   }
 });
 
+/**
+ * wifiRouters holds each router's faskey + sweepSecret (the CUSTOMER app's
+ * guest-Wi-Fi login); wifiGrants holds who is allowed online. Both are
+ * Admin-SDK-only — same catch-all exclusion as paymongoIntentIndex, in BOTH
+ * fallback blocks (shallow doc and deep path).
+ */
+describe("wifiRouters / wifiGrants are server-only, closed to every client via both catch-alls", () => {
+  for (const coll of ["wifiRouters", "wifiGrants"]) {
+    for (const who of ["cashier", "server", "kitchen", "manager", "admin"] as const) {
+      it(`denies ${who} reading a ${coll} doc`, async () => {
+        await assertFails(getDoc(doc(db(who), coll, "r1")));
+      });
+      it(`denies ${who} reading a ${coll} subpath`, async () => {
+        await assertFails(getDoc(doc(db(who), coll, "r1", "sub", "x")));
+      });
+    }
+  }
+});
+
 describe("cross-store access", () => {
   it("denies a manager of store A writing store B config", async () => {
     await assertFails(setDoc(doc(db("manager"), "stores", STORE_B, "inventory", "x"), { v: 1 }));
